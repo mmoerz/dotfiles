@@ -1,0 +1,17 @@
+{
+    "git.autofetch": true,
+    "containers.commands.attach": "${containerCommand} exec -it ${containerId} ${shellCommand}",
+    "containers.commands.run": "${containerCommand} run --rm -d ${exposedPorts} ${tag}",
+    "containers.composeCommand": "flatpak-spawn --host podman-compose",
+    "containers.containerCommand": "flatpak-spawn --host podman",
+    "containers.containerClient": "com.microsoft.visualstudio.containers.podman",
+    "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.podmancompose",
+    "podmanager.composePath": "flatpak-spawn --host podman-compose",
+    "podmanager.podmanPath": "flatpak-spawn --host podman",
+    "git.confirmSync": false,
+    "terminal.integrated.profiles.linux": {
+        "zsh": {
+            "path": "/usr/bin/zsh"
+        }
+    }
+}
