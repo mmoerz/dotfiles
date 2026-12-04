@@ -6,7 +6,10 @@ VSCODIUM_CFGDIR=$HOME/.var/app/com.vscodium.codium/config/VSCodium/User
 CFG=settings.json
 SOURCE=settings.json
 
-if [ ! -e "$VSCODIUM_CFGDIR/$CFG" ]; then
+if [ -L "$TARGET" ] && [ "$(readlink "$TARGET")" = "$EXPECTED_SOURCE" ]; then
+  # Symlink already exists and points to the right file -> ignore and proceed
+  :
+elif [ ! -e "$TARGET" ] && [ ! -L "$TARGET" ]; then
   ln -sf "$DOTFILES/vscodium/$SOURCE" "$VSCODIUM_CFGDIR/$CFG"
 else
   echo "\033[0;31m"
