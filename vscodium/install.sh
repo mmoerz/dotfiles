@@ -9,6 +9,8 @@ SOURCE=settings.json
 if [ ! -e "$VSCODIUM_CFGDIR/$CFG" ]; then
   ln -sf "$DOTFILES/vscodium/$SOURCE" "$VSCODIUM_CFGDIR/$CFG"
 else
-  echo "$VSCODIUM_CFGDIR/$CFG already exists, remove it for "
-  echo "replacing it with symlink version"
+  echo "\033[0;31m"
+  echo "$VSCODIUM_CFGDIR/$CFG"
+  echo "already exists, remove it for dotfile version symlink"
+  echo "\033[0m"
 fi
